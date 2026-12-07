@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주간 안전보건 동향 리포트</title>
+<style>
+:root{
+  --bg:#f3f4f6;--panel:#ffffff;--ink:#141a22;--ink2:#3b4554;--mute:#6b7685;--line:#e3e6eb;--line2:#eef0f3;
+  --head:#121820;--head2:#1b2430;--accent:#2f6f8f;--accent-soft:#e6f0f5;
+  --crit:#c93c3c;--crit-soft:#fbeaea;--high:#d9772b;--high-soft:#fdf0e4;--mid:#b38f1d;--mid-soft:#faf5e2;
+  --ok:#2e8b57;--ok-soft:#e7f4ec;--r:10px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Pretendard","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+/* header */
+header.top{background:linear-gradient(180deg,var(--head),var(--head2));color:#fff;padding:22px 0 0}
+.top-row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.brand small{display:block;color:#9fb0c3;font-size:12px;letter-spacing:.08em;font-weight:500}
+.brand h1{margin:2px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#c8d3df;font-size:13px}
+.meta .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 12px}
+.meta select{background:#0e141b;border:1px solid #33404f;color:#fff;border-radius:8px;padding:6px 10px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:500;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#c4cad3;background:#fafbfc}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:#285f7b}
+.btn.ghost-dark{background:transparent;color:#fff;border-color:#3b4858}.btn.ghost-dark:hover{background:rgba(255,255,255,.06)}
+.btn.sm{padding:4px 10px;font-size:12px;white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+nav.tabs{display:flex;gap:4px;margin-top:18px}
+nav.tabs button{background:transparent;border:0;color:#9fb0c3;padding:10px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-weight:500}
+nav.tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);font-weight:700}
+main{padding:22px 0 60px}
+.view[hidden]{display:none}
+/* panels */
+.grid{display:grid;gap:16px}
+.g-2{grid-template-columns:1.6fr 1fr}.g-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:980px){.g-2,.g-3{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px}
+.panel h2{margin:0 0 12px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.panel h2 .sub{font-weight:400;color:var(--mute);font-size:12px}
+.sec-title{margin:28px 0 12px;font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.sec-title .cnt{font-size:12px;font-weight:500;color:var(--mute)}
+.bar-accent{width:4px;height:18px;border-radius:2px;background:var(--accent)}
+/* summary */
+.sum-list{margin:0;padding:0;list-style:none;counter-reset:s}
+.sum-list li{counter-increment:s;position:relative;padding:8px 0 8px 32px;border-bottom:1px dashed var(--line2)}
+.sum-list li:last-child{border-bottom:0}
+.sum-list li::before{content:counter(s);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:6px;background:var(--head);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fcfcfd}
+.todo .no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--crit);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
+.todo .who{font-size:12px;color:var(--mute);margin-top:2px}
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:16px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--k,var(--accent))}
+.kpi .lb{font-size:12px;color:var(--mute);font-weight:500}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--mute);margin-left:2px}
+.kpi .d{font-size:11.5px;color:var(--mute);margin-top:2px}
+/* bars */
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line2)}
+.stack span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hbar{display:grid;grid-template-columns:96px 1fr 28px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0}
+.hbar .t{height:10px;border-radius:5px;background:var(--line2);overflow:hidden}
+.hbar .t span{display:block;height:100%;border-radius:5px;background:var(--accent)}
+.hbar .n{text-align:right;font-weight:700;color:var(--ink2)}
+.hbar .k{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tl-item{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:#fff;display:flex;gap:12px;align-items:center}
+.dday{flex:none;min-width:64px;text-align:center;border-radius:8px;padding:6px 8px;font-weight:800;font-size:15px;background:var(--accent-soft);color:var(--accent)}
+.dday.hot{background:var(--crit-soft);color:var(--crit)}.dday.warm{background:var(--high-soft);color:var(--high)}.dday.past{background:#eef0f3;color:var(--mute)}
+.tl-item .lbl{font-size:13px;font-weight:600;line-height:1.45}
+.tl-item .dt{font-size:12px;color:var(--mute)}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chipbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-weight:500}
+.chipbtn[aria-pressed="true"]{background:var(--head);color:#fff;border-color:var(--head)}
+.filters select,.filters input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;font-size:13px}
+.filters input{min-width:200px}
+/* cards */
+.cards{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:var(--r);box-shadow:var(--sh);padding:16px 20px}
+.card-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px;border-radius:6px;padding:3px 9px;background:var(--gs);color:var(--g)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--g)}
+.score{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.score b{color:var(--ink)}
+.tag{font-size:11.5px;background:var(--line2);color:var(--ink2);border-radius:5px;padding:2px 8px}
+.card h3{margin:10px 0 4px;font-size:16px;line-height:1.45;letter-spacing:-.01em}
+.src{font-size:12.5px;color:var(--mute)}
+.card-b{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:12px}
+@media (max-width:860px){.card-b{grid-template-columns:1fr}}
+.fld .fl{font-size:11.5px;font-weight:700;color:var(--mute);letter-spacing:.04em;margin-bottom:3px}
+.fld p{margin:0;color:var(--ink2)}
+.why{background:#f7f9fb;border-radius:8px;padding:10px 12px}
+.sites{display:flex;gap:6px;flex-wrap:wrap}
+.site{font-size:12px;border-radius:6px;padding:3px 9px;border:1px solid var(--line)}
+.site.y{background:var(--crit-soft);border-color:#f2c9c9;color:var(--crit);font-weight:700}
+.site.c{background:var(--mid-soft);border-color:#ecdfae;color:#8a6d10}
+.site.n{color:var(--mute)}
+.acts{grid-column:1/-1}
+.acts table{width:100%;border-collapse:collapse;font-size:13px}
+.acts td{border-top:1px solid var(--line2);padding:7px 6px;vertical-align:top}
+.acts td.o{color:var(--mute);white-space:nowrap;width:1%}
+.acts td.d{white-space:nowrap;width:1%;font-variant-numeric:tabular-nums;color:var(--ink2)}
+details.more{grid-column:1/-1;border-top:1px solid var(--line2);padding-top:8px}
+details.more summary{cursor:pointer;color:var(--mute);font-size:12.5px}
+details.more ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.empty{padding:30px;text-align:center;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+/* tables */
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--sh)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{background:#f7f8fa;text-align:left;font-weight:700;color:var(--ink2);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+table.t td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t td.nw{white-space:nowrap}
+.rel{font-weight:700;font-size:12px;border-radius:5px;padding:2px 8px;display:inline-block}
+.rel.상{background:var(--crit-soft);color:var(--crit)}.rel.중{background:var(--mid-soft);color:#8a6d10}.rel.하{background:var(--line2);color:var(--mute)}
+.st{border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12.5px;background:#fff}
+.st.done{background:var(--ok-soft);border-color:#bfe0cc;color:var(--ok)}.st.prog{background:var(--accent-soft);border-color:#c9dfe9;color:var(--accent)}.st.todo{background:#fff;color:var(--ink2)}.st.na{background:var(--line2);color:var(--mute)}.st.unset{color:var(--mute)}
+.card .lead{margin:8px 0 0;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-f{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--mute)}
+details.detail{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}
+details.detail>summary{cursor:pointer;color:var(--accent);font-size:12.5px;font-weight:600;list-style:none}
+details.detail>summary::-webkit-details-marker{display:none}
+details.detail>summary::before{content:"▸ "}details.detail[open]>summary::before{content:"▾ "}
+@media print{details.detail .card-b{display:none}}
+.lo{font-size:11px;border-radius:4px;padding:1px 6px;background:#eef0f3;color:var(--mute);margin-left:6px}
+.note{font-size:12.5px;color:var(--mute)}
+.notice{background:var(--accent-soft);border:1px solid #c9dfe9;color:#24546c;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.notice.warn{background:var(--high-soft);border-color:#f3d2b3;color:#8a4a12}
+/* settings */
+.src-table input[type=text],.src-table input[type=url],.src-table textarea,.src-table select{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;background:#fff}
+.src-table textarea{resize:vertical;min-height:36px}
+.row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;align-items:center}
+.status-msg{font-size:12.5px;color:var(--mute);margin-right:auto}
+.prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:860px){.prof-grid{grid-template-columns:1fr}}
+.prof-grid textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;line-height:1.7}
+.crit-table td:first-child{font-weight:700;white-space:nowrap}
+footer{color:var(--mute);font-size:12px;text-align:center;padding:20px 0 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{
+  header.top nav,.filters,.meta select,.meta .btn,#viewSources,#viewProfile,#viewGuide{display:none!important}
+  body{background:#fff;font-size:12px}.panel,.card,.kpi,.tbl-wrap{box-shadow:none}
+  .card{break-inside:avoid}header.top{background:#fff;color:#000;border-bottom:2px solid #000}
+  .brand small,.meta{color:#333}.meta .pill{border-color:#999;background:none}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="brand">
+        <small>WEEKLY EHS INTELLIGENCE</small>
+        <h1>주간 안전보건 동향 리포트</h1>
+      </div>
+      <div class="meta">
+        <span class="pill" id="mPeriod">—</span>
+        <span class="pill" id="mGen">—</span>
+        <label class="sr" for="weekSel">보고 주차 선택</label>
+        <select id="weekSel" aria-label="보고 주차"></select>
+        <button class="btn ghost-dark" id="btnDownload" type="button">HTML 다운로드</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-view="viewDash" type="button">대시보드</button>
+      <button role="tab" aria-selected="false" data-view="viewSources" type="button">수집 대상 관리</button>
+      <button role="tab" aria-selected="false" data-view="viewProfile" type="button">당사 위험 프로필</button>
+      <button role="tab" aria-selected="false" data-view="viewGuide" type="button">등급·작성 기준</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="viewDash">
+    <div class="panel"><h2>이번 주 핵심 요약</h2><ol class="sum-list" id="sumList"></ol></div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid g-3" style="margin-top:16px">
+      <div class="panel"><h2>등급 분포 <span class="sub">주요 이슈 기준</span></h2><div id="gradeChart"></div></div>
+      <div class="panel"><h2>출처별 수집 · 반영 <span class="sub">확인 건수 대비 리포트 반영</span></h2><div id="catChart"></div></div>
+      <div class="panel"><h2>중대재해 사이렌 <span class="sub">재해유형 · 업종</span></h2><div id="sirenChart"></div></div>
+    </div>
+
+    <h2 class="sec-title"><span class="bar-accent"></span>D-Day 일정 <span class="cnt">시행일 · 의견제출 마감</span></h2>
+    <div class="tl" id="timeline"></div>
+
+    <h2 class="sec-title"><span class="bar-accent"></span>주요 이슈 <span class="cnt" id="cardCount"></span></h2>
+    <div class="filters" id="filters">
+      <button class="chipbtn" data-g="전체" aria-pressed="true" type="button">전체</button>
+      <button class="chipbtn" data-g="긴급" aria-pressed="false" type="button">긴급</button>
+      <button class="chipbtn" data-g="중요" aria-pressed="false" type="button">중요</button>
+      <button class="chipbtn" data-g="중간" aria-pressed="false" type="button">중간</button>
+      <select id="fSite" aria-label="사업장"><option value="">전체 사업장</option></select>
+      <select id="fCat" aria-label="분야"><option value="">전체 분야</option></select>
+      <input id="fQ" type="search" placeholder="제목·내용 검색" aria-label="검색">
+    </div>
+    <div class="cards" id="cards"></div>
+
+    <h2 class="sec-title"><span class="bar-accent"></span>법령·고시 신·구 비교</h2>
+    <div class="tbl-wrap"><table class="t" id="lawTbl"><thead><tr><th>항목</th><th>현행(종전)</th><th>개정</th><th>시행</th></tr></thead><tbody></tbody></table></div>
+
+    <h2 class="sec-title"><span class="bar-accent"></span>중대재해 사이렌 상세 <span class="cnt" id="sirenCnt"></span></h2>
+    <div class="tbl-wrap"><table class="t" id="sirenTbl"><thead><tr><th>재해일</th><th>지역</th><th>업종</th><th>유형</th><th>개요</th><th>예방대책</th><th>당사 관련</th></tr></thead><tbody></tbody></table></div>
+
+    <h2 class="sec-title"><span class="bar-accent"></span>액션 트래커 <span class="cnt" id="actCnt"></span></h2>
+    <div id="actNotice"></div>
+    <div class="tbl-wrap"><table class="t" id="actTbl"><thead><tr><th>등급</th><th>조치 사항</th><th>담당</th><th>기한</th><th>상태</th></tr></thead><tbody></tbody></table></div>
+
+    <div class="grid g-2" style="margin-top:28px">
+      <div>
+        <h2 class="sec-title" style="margin-top:0"><span class="bar-accent"></span>언론 동향</h2>
+        <div class="tbl-wrap"><table class="t" id="mediaTbl"><thead><tr><th>매체</th><th>기사</th><th>메모</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div>
+        <h2 class="sec-title" style="margin-top:0"><span class="bar-accent"></span>재해조사보고서 <span class="cnt">교육 참고 사례</span></h2>
+        <div class="tbl-wrap"><table class="t" id="rptTbl"><thead><tr><th>사고</th><th>유형</th><th>활용</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <h2 class="sec-title"><span class="bar-accent"></span>수집 로그</h2>
+    <div class="tbl-wrap"><table class="t" id="logTbl"><thead><tr><th>출처</th><th>확인 건수</th><th>반영</th><th>상태</th><th>비고</th></tr></thead><tbody></tbody></table></div>
+    <details style="margin-top:12px"><summary class="note" style="cursor:pointer">전체 수집 목록(분류 결과) 보기</summary>
+      <div class="tbl-wrap" style="margin-top:8px"><table class="t" id="colTbl"><thead><tr><th>출처</th><th>게시일</th><th>제목</th><th>분류</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </section>
+
+  <section class="view" id="viewSources" hidden>
+    <div class="notice" id="srcNotice" style="margin-top:4px">매주 월요일 자동 실행 시 이 목록을 읽어 수집합니다. 주소를 바꾸거나 출처를 추가·중지한 뒤 <b>저장</b>을 누르세요.</div>
+    <div class="tbl-wrap"><table class="t src-table" id="srcTbl">
+      <thead><tr><th style="width:42px">사용</th><th style="width:150px">구분</th><th style="width:190px">출처명</th><th>주소(URL)</th><th style="width:220px">수집 목적</th><th style="width:130px">수록 방식</th><th style="width:70px"></th></tr></thead>
+      <tbody></tbody></table></div>
+    <div class="row-actions">
+      <span class="status-msg" id="srcMsg"></span>
+      <button class="btn" id="srcAdd" type="button">+ 출처 추가</button>
+      <button class="btn" id="srcReset" type="button">기본값 복원</button>
+      <button class="btn primary" id="srcSave" type="button">저장</button>
+    </div>
+  </section>
+
+  <section class="view" id="viewProfile" hidden>
+    <div class="notice">'당사 관련' 판정과 사업장별 영향 표시는 이 프로필을 기준으로 합니다. 공정·설비가 바뀌면 수정해 주세요.</div>
+    <div class="prof-grid">
+      <div class="panel"><h2>주요 위험요인 <span class="sub">한 줄에 하나</span></h2><textarea id="profHaz" aria-label="주요 위험요인"></textarea></div>
+      <div class="panel"><h2>사업장 · 업종 정보 <span class="sub">한 줄에 하나</span></h2><textarea id="profSites" aria-label="사업장 정보"></textarea></div>
+    </div>
+    <div class="row-actions"><span class="status-msg" id="profMsg"></span><button class="btn primary" id="profSave" type="button">저장</button></div>
+  </section>
+
+  <section class="view" id="viewGuide" hidden>
+    <div class="panel">
+      <h2>등급 판정 기준 (10점 만점)</h2>
+      <div class="tbl-wrap"><table class="t crit-table"><thead><tr><th>항목</th><th>배점</th><th>판정 기준</th></tr></thead><tbody>
+        <tr><td>법적 구속력</td><td>0~3</td><td>법률·시행령·시행규칙 3, 고시·훈령·예규 2, 보도자료·합의·입법예고 1, 사고 사례·언론 0</td></tr>
+        <tr><td>시급성</td><td>0~3</td><td>이미 시행 또는 30일 이내 시행·마감 3, 90일 이내 또는 동종 위험 상존 2, 그 이후 1, 일정 없음 0</td></tr>
+        <tr><td>당사 관련성</td><td>0~3</td><td>당사 공정·설비·규모에 직접 해당 3, 일부 공정·협력업체 해당 2, 간접 1, 무관 0</td></tr>
+        <tr><td>파급도</td><td>0~1</td><td>감독 집중·반복 재해·업계 이슈화 1</td></tr>
+      </tbody></table></div>
+      <p class="note" style="margin-top:12px"><b style="color:var(--crit)">긴급</b> 8점 이상 · <b style="color:var(--high)">중요</b> 6~7점 · <b style="color:#8a6d10">중간</b> 5점 이하. 관련성 0점(당사 무관)은 카드로 만들지 않고 수집 목록에만 남깁니다.</p>
+      <h2 style="margin-top:20px">작성 원칙</h2>
+      <ul class="note" style="line-height:1.9;margin:0;padding-left:18px">
+        <li>고용노동부·공단 자료는 첨부 원문(hwpx·PDF)을 우선 확인하고, 확인하지 못한 내용은 '확인 필요'로 표시합니다.</li>
+        <li>언론 기사는 요약과 원문 링크만 싣고 본문을 옮기지 않습니다. 'AI 학습·활용 금지'를 밝힌 매체는 제목·링크만 수록합니다.</li>
+        <li>중대재해 사이렌은 신속 전파용 자료라 공식 통계로 쓰지 않습니다.</li>
+        <li>'해야 할 일'의 담당·기한은 초안입니다. 확정은 안전환경팀이 합니다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>자동 수집·분석 결과입니다. 법적 판단이 필요한 사항은 원문과 담당 부서 확인 후 적용하세요.</footer>
+
+<script type="application/json" id="report-data">{"id": "2026-W49", "period": {"from": "2026-11-30", "to": "2026-12-06"}, "generatedAt": "2026-12-07T12:08:30+09:00", "summary": ["「노동감독관 직무집행법 시행령」이 12.1. 국무회의를 통과해 12.8. 시행되며, 노동감독관 직무·권한 법제화와 30인 미만 사업장 감독권의 지방정부 위임 근거가 신설됩니다.", "「생명안전기본법」이 12.3. 시행되어 국민 안전권이 기본권으로 명문화되고, 사고 피해자의 조사 참여권 등 13개 권리가 법제화되었습니다.", "고용노동부·국토교통부가 건설 추락사고 예방 콘텐츠 공모전 결과(16점 선정)를 발표했으며, 현장형 추락방지 아이디어 일부는 시범적용 검토 후 제도화될 수 있습니다.", "고용노동부가 2026년 3분기 누적 산업재해 현황을 게시했으나 본문에 수치가 없어 첨부파일(hwpx) 확인이 필요합니다.", "안전보건공단 포털(중대재해 사이렌·재해조사보고서)은 이번 주도 동적 페이지 이슈로 수집하지 못해 타사 재해사례 벤치마킹 자료가 부재합니다."], "items": [{"id": "i1", "grade": "긴급", "score": {"law": 3, "urgency": 3, "relevance": 2, "impact": 1}, "categories": ["감독 동향", "법령"], "title": "「노동감독관 직무집행법 시행령」 국무회의 의결…12.8. 시행, 30인 미만 사업장 감독권 지방정부 위임 근거 마련", "sourceName": "고용노동부 보도자료(매체 전재)", "date": "2026-12-01", "url": "https://newsseoul.co.kr/news/view/1065604218239538", "summary": "12.1. 국무회의에서 「노동감독관 직무집행법 시행령」 제정안과 「근로기준법 시행령」 개정안이 의결되어 12.8. 시행됩니다. 시행령은 노동감독관의 직무와 권한을 통일적으로 규율하고, 개인정보 처리·고용노동부 장관 보고의무 등 직무수행 요건을 규정합니다. 상시근로자 30인 미만 사업장에 대한 감독 권한 일부를 고용노동부 장관이 지방정부에 위임할 수 있는 법적 근거가 신설되며, 위임 범위·철회 사유·지방노동감독관의 직무 독립성 보장 조항도 포함됐습니다.", "why": "노동감독관의 직무·권한이 법제화되고 소규모 사업장 감독권 일부가 지방정부로 위임되는 구조가 마련되어, 당사가 받는 감독 절차·보고체계에도 영향이 예상됩니다. 시행일이 임박(12.8.)해 사업장 담당자가 변경 내용을 사전에 숙지해야 합니다.", "impact": {"수원": "참고", "평택": "참고", "청주": "참고"}, "actions": [{"text": "노동감독관 현장 방문 시 요청 자료·절차(직무수행 근거, 개인정보 처리 안내 등) 숙지 및 대응 메뉴얼 업데이트", "owner": "안전보건그룹", "due": "2026-12-19"}, {"text": "시행령 개정 내용(감독권한·보고체계) 사업장 안전관리자 공유", "owner": "각 사업장", "due": "2026-12-15"}], "basis": "뉴스서울 등 다수 매체의 고용노동부 보도자료 전재 기사(’26.12.1. 국무회의 의결) 확인. 고용노동부 보도자료 목록(enewsList.do)에는 해당 건이 게재되지 않아 직접 접속 대신 검색 결과로 대체 확인함. 시행령 원문(법제처 국가법령정보센터)은 미확인(확인 필요)", "related": []}, {"id": "i2", "grade": "긴급", "score": {"law": 3, "urgency": 3, "relevance": 1, "impact": 1}, "categories": ["법령", "피해자 권리"], "title": "「생명안전기본법」 12.3. 시행…안전권 기본권화, 피해자 13개 권리 명문화", "sourceName": "국제뉴스", "date": "2026-12-03", "url": "https://www.gukjenews.com/news/articleView.html?idxno=3773465", "summary": "12.3.부터 「생명안전기본법」이 시행되어 일상생활·노동현장 등에서 안전사고로부터 보호받을 권리가 국민 기본권으로 명문화되었습니다. 사고 피해자에게는 차별·혐오로부터 보호, 생활·의료·심리·법률 지원, 사고조사 요구 및 참여 등 13개 권리가 부여됩니다. 국가·지방정부에는 안전약자 보호와 국민 안전권·피해자 권리 보장 책무가 부과됩니다. 법령·계획·사업의 안전영향을 사전 점검하는 '안전영향 분석·평가' 제도와 국무총리 소속 '국가안전사고조사위원회'는 준비를 거쳐 내년 6월 시행될 예정입니다.", "why": "중대재해 등 사고 발생 시 피해자·유족의 사고조사 참여 요구에 대응할 절차를 갖춰둘 필요가 있습니다. 법 시행에 따라 안전권 관련 사회적 관심이 높아져 사내 안전보건 교육·대외 설명자료에도 반영할 필요가 있습니다.", "impact": {"수원": "참고", "평택": "참고", "청주": "참고"}, "actions": [{"text": "중대재해·사고 발생 시 피해자(유족) 조사 참여 요청에 대응할 사고조사 절차 점검", "owner": "안전보건그룹", "due": "2026-12-31"}, {"text": "법 시행 취지(안전권 명문화)를 사내 안전보건교육 자료에 반영", "owner": "안전보건그룹", "due": "2027-01-15"}], "basis": "국제뉴스 등 매체 보도(’26.12.3. 시행) 확인. 시행령 세부 조문(법제처 국가법령정보센터)은 직접 확인하지 않음(확인 필요)", "related": []}, {"id": "i3", "grade": "중간", "score": {"law": 1, "urgency": 1, "relevance": 2, "impact": 0}, "categories": ["떨어짐", "건설안전"], "title": "고용노동부·국토부, 건설 추락사고 예방 콘텐츠 공모전 결과 발표(12.4. 시상)", "sourceName": "고용노동부 보도자료", "date": "2026-12-06", "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20362", "summary": "고용노동부와 국토교통부가 공동 주최한 건설 추락사고 예방 콘텐츠 공모전에서 총 449건 접수 중 16점(대상 4점, 우수상 12점)이 12.4. 시상식에서 선정되었습니다. 홍보영상(숏폼) 부문과 정책제안·우수사례 부문 각 8점으로 구성되며, 대상작으로 '안전시설물 중계석', '안전대 부착설비 적정 설계·관리 제도' 등이 선정됐습니다. 우수 홍보영상은 건설 현장 안전교육 자료로 배포되고, 현장 적용 가능성이 높은 정책제안은 시범적용 검토 후 제도개선에 반영될 예정입니다.", "why": "선정작 중 '소규모 현장 추락방지시설 지원', '공정 전환 시 위험정보 인계' 등 현장형 아이디어가 있어 고객사 설치·시운전 현장의 고소작업 안전관리에 참고할 수 있습니다. 일부 제안은 시범적용을 거쳐 제도개선에 반영될 수 있어 추이를 지켜볼 필요가 있습니다.", "impact": {"수원": "참고", "평택": "참고", "청주": "참고"}, "actions": [{"text": "공모전 우수 홍보영상·정책제안 자료 확인 후 사내 추락예방 교육자료에 반영 검토", "owner": "안전보건그룹", "due": "2026-12-20"}, {"text": "고객사 설치현장 공정 전환 시 위험정보 인계 절차 체크리스트화", "owner": "생산·물류·셋업 부서장", "due": "2027-01-10"}], "basis": "고용노동부 보도자료(’26.12.6.) 상세 페이지 확인. 공모전 출품작 원문·영상은 미확인(확인 필요)", "related": []}, {"id": "i4", "grade": "중간", "score": {"law": 1, "urgency": 1, "relevance": 2, "impact": 0}, "categories": ["통계", "산업재해 현황"], "title": "고용노동부, 2026년 3분기(누적) 산업재해 현황 게시(본문 수치 없음·첨부 확인 필요)", "sourceName": "고용노동부 정책자료실", "date": "2026-12-04", "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261200235", "summary": "고용노동부 산업안전정책과가 12.4. 「2026년 3분기(누적) 산업재해 현황」을 정책자료실에 게시했습니다. 페이지 본문에는 공표 주기(매분기 익익월 말경) 안내만 있고, 재해자·사망자 수 등 구체 통계는 첨부파일(hwpx)에만 담겨 있어 이번 수집에서는 확인하지 못했습니다. 자료 입수 후 전년 동기 대비 증감, 업종·규모별 특이사항을 확인할 필요가 있습니다.", "why": "매분기 산업재해 현황은 업종·규모별 재해율 추이를 파악하는 기초자료로 당사 안전보건 목표 설정과 타사 대비 벤치마킹에 활용할 수 있습니다. 다만 본문에 수치가 없어 첨부파일 확인 전까지는 구체적 시사점을 도출하기 어렵습니다.", "impact": {"수원": "참고", "평택": "참고", "청주": "참고"}, "actions": [{"text": "첨부파일(hwpx) 입수 후 업종·규모별 재해 통계 확인 및 사내 공유", "owner": "안전보건그룹", "due": "2026-12-15"}], "basis": "고용노동부 정책자료실(’26.12.4. 게시) 상세 페이지 확인. 첨부 hwpx 통계 원문은 브라우저 미연결로 미확인(확인 필요)", "related": []}], "siren": [], "timeline": [{"date": "2026-12-08", "label": "「노동감독관 직무집행법」·시행령, 「근로기준법 시행령」 개정안 시행", "kind": "법령", "url": "https://newsseoul.co.kr/news/view/1065604218239538"}], "lawTable": [{"name": "노동감독관 직무집행법 시행령", "before": "노동감독관 직무·권한에 관한 통일적 규율 없음", "after": "직무·권한 통일적 규율 신설, 30인 미만 사업장 감독권한 일부를 지방정부에 위임할 수 있는 법적 근거 마련(위임 범위·철회 사유·지방노동감독관 직무 독립성 포함)", "effective": "2026-12-08"}, {"name": "생명안전기본법", "before": "국민 안전권·사고 피해자 권리가 개별 법령에 분산 규정", "after": "안전권을 국민 기본권으로 명문화, 사고 피해자 13개 권리(조사 참여권 등) 법제화. 안전영향 분석·평가, 국가안전사고조사위원회는 별도 준비 후 시행", "effective": "2026-12-03(일부 제도는 2027-06 예정)"}], "media": [{"outlet": "안전신문", "date": "2026-12-01", "title": "LG유플러스 평촌2센터 사망사고 중대재해 인정·공시", "url": "https://www.safetynews.co.kr/news/articleView.html?idxno=251879", "note": "질병(돌연사)으로 인한 사망도 산업안전보건법 제54조제2항 중대재해 보고·공시 대상이 된 선례", "linkOnly": false}, {"outlet": "안전신문", "date": "2026-12-04", "title": "올 3분기 뇌심질환 산재로 272명 숨져… \"전조 증상 살펴야\"", "url": "https://www.safetynews.co.kr/news/articleView.html?idxno=251964", "note": "과로·스트레스성 뇌심혈관질환 예방관리 참고 자료", "linkOnly": false}, {"outlet": "안전저널", "date": "2026-12-04", "title": "대한산업안전협회, 중앙회·전국 28개 소속기관 일제히 \"지게차 사고 예방 캠페인\" 실시", "url": "https://www.anjunj.com/news/articleView.html?idxno=51083", "note": "", "linkOnly": true}, {"outlet": "안전저널", "date": "2026-12-04", "title": "아파트 신축공사장서 50대 작업자 추락사…건설사 대표 집유", "url": "https://www.anjunj.com/news/articleView.html?idxno=51078", "note": "", "linkOnly": true}, {"outlet": "안전저널", "date": "2026-12-04", "title": "천안시·아산시, 화학사고 우수사례 경진대회서 기관표창", "url": "https://www.anjunj.com/news/articleView.html?idxno=51077", "note": "", "linkOnly": true}, {"outlet": "안전저널", "date": "2026-12-02", "title": "발열조끼 위에 외투 입으면…온열피복 '저온화상' 주의보", "url": "https://www.anjunj.com/news/articleView.html?idxno=51066", "note": "", "linkOnly": true}, {"outlet": "안전저널", "date": "2026-12-02", "title": "\"안전보건관리체계 구축 컨설팅으로 사고사망자 60% 감소\"", "url": "https://www.anjunj.com/news/articleView.html?idxno=51065", "note": "", "linkOnly": true}, {"outlet": "안전저널", "date": "2026-12-03", "title": "내년도 노동부 예산 39조1401억원 확정…산재예방 현장 지원 강화", "url": "https://www.anjunj.com/news/articleView.html?idxno=51073", "note": "", "linkOnly": true}], "reports": [], "sourceStatus": [{"name": "고용노동부 정책자료실", "count": 3, "relevant": 2, "status": "완료", "note": "보고기간 내 게시 3건(3분기 산업재해 현황, 휴게시간 관련 근로기준법 안내, 미세먼지 건강장해 예방수칙) 확인. 휴게시간 안내는 근로시간 관련으로 제외. 11.27. 게시물(동절기 건설현장 안전보건길잡이 등)은 기간 밖 제외"}, {"name": "고용노동부 공지사항", "count": 6, "relevant": 0, "status": "완료", "note": "직업능력개발훈련 행정예고, 과장급 공모 등 인사·행정 공고 중심으로 안전보건 관련 게시물 없음(제외)"}, {"name": "고용노동부 보도자료", "count": 10, "relevant": 1, "status": "완료", "note": "목록 1~2쪽 확인. 11.30.~12.2. 게시물 없음. 12.3.~12.6. 8건 확인(건설 추락사고 예방 공모전 결과 1건만 관련). 12.7. 게시 2건은 기간 밖 제외"}, {"name": "안전보건공단 중대재해 사이렌", "count": 0, "relevant": 0, "status": "수집 실패(동적 페이지)", "note": "1회 접속 시도, 콘텐츠가 스크립트로 렌더링되어 내용 미표시로 수집 실패"}, {"name": "안전보건공단 재해조사보고서", "count": 0, "relevant": 0, "status": "수집 실패(동적 페이지)", "note": "1회 접속 시도, 콘텐츠가 스크립트로 렌더링되어 내용 미표시로 수집 실패"}, {"name": "안전저널", "count": 20, "relevant": 6, "status": "완료", "note": "날짜 검색(sc_sdate~sc_edate) 결과 20건 확인. linkOnly 원칙에 따라 제목·링크만 사용, 기사 본문은 열지 않음"}, {"name": "안전신문", "count": 14, "relevant": 2, "status": "완료", "note": "날짜 검색 결과 및 인기뉴스 섹션 확인. 인기뉴스 일부 항목은 게시일이 표시되지 않아 기간 확인이 불가해 제외(건강안전책임관 지정 기사 등)"}], "collected": [{"source": "보도자료(매체 전재)", "date": "2026-12-01", "title": "노동감독관 직무집행법 시행령 국무회의 통과", "url": "https://newsseoul.co.kr/news/view/1065604218239538", "use": "반영"}, {"source": "매체보도", "date": "2026-12-03", "title": "생명안전기본법 시행", "url": "https://www.gukjenews.com/news/articleView.html?idxno=3773465", "use": "반영"}, {"source": "보도자료", "date": "2026-12-06", "title": "건설 추락사고 예방 콘텐츠 공모전 결과", "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20362", "use": "반영"}, {"source": "정책자료실", "date": "2026-12-04", "title": "2026년 3분기(누적) 산업재해 현황", "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261200235", "use": "반영(첨부 미확인, 확인 필요)"}, {"source": "정책자료실", "date": "2026-12-01", "title": "미세먼지로 인한 건강장해 예방수칙 안내", "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261200029", "use": "제외(실외작업 중심, 당사 간접 관련·긴급성 낮음)"}, {"source": "정책자료실", "date": "2026-12-02", "title": "휴게시간 관련 개정 근로기준법 안내", "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261200141", "use": "제외(근로시간·노동 분야, 안전보건 아님)"}, {"source": "안전신문", "date": "2026-12-03", "title": "국가기관·지방정부, 내년 2월부터 '건강안전책임관' 지정해야", "url": "https://www.safetynews.co.kr/news/articleView.html?idxno=251930", "use": "제외(공공기관·지방정부 대상, 당사 민간기업 무관)"}, {"source": "안전신문", "date": "2026-12-01", "title": "LG유플러스 평촌2센터 사망사고 중대재해 인정·공시", "url": "https://www.safetynews.co.kr/news/articleView.html?idxno=251879", "use": "반영(media)"}, {"source": "안전신문", "date": "2026-12-04", "title": "올 3분기 뇌심질환 산재로 272명 숨져", "url": "https://www.safetynews.co.kr/news/articleView.html?idxno=251964", "use": "반영(media)"}, {"source": "안전저널", "date": "2026-12-04", "title": "지게차 사고 예방 캠페인 실시", "url": "https://www.anjunj.com/news/articleView.html?idxno=51083", "use": "반영(media)"}, {"source": "안전저널", "date": "2026-12-04", "title": "아파트 신축공사장서 50대 작업자 추락사…건설사 대표 집유", "url": "https://www.anjunj.com/news/articleView.html?idxno=51078", "use": "반영(media)"}, {"source": "안전저널", "date": "2026-12-04", "title": "천안시·아산시, 화학사고 우수사례 경진대회서 기관표창", "url": "https://www.anjunj.com/news/articleView.html?idxno=51077", "use": "반영(media)"}, {"source": "안전저널", "date": "2026-12-02", "title": "발열조끼 위에 외투 입으면…온열피복 '저온화상' 주의보", "url": "https://www.anjunj.com/news/articleView.html?idxno=51066", "use": "반영(media)"}, {"source": "안전저널", "date": "2026-12-02", "title": "안전보건관리체계 구축 컨설팅으로 사고사망자 60% 감소", "url": "https://www.anjunj.com/news/articleView.html?idxno=51065", "use": "반영(media)"}, {"source": "안전저널", "date": "2026-12-03", "title": "내년도 노동부 예산 39조1401억원 확정…산재예방 현장 지원 강화", "url": "https://www.anjunj.com/news/articleView.html?idxno=51073", "use": "반영(media)"}], "top3": []}</script>
+<script type="application/json" id="sources-data">[{"id": "moel-policy", "group": "고용노동부", "name": "정책자료실", "url": "https://www.moel.go.kr/policy/policydata/list.do", "purpose": "안전보건 정책 방향이 반영된 공식 자료(산업재해 현황, 법령 개정 안내, 명예감독관 QnA 등)", "mode": "summary", "enabled": true}, {"id": "moel-notice", "group": "고용노동부", "name": "공지사항", "url": "https://www.moel.go.kr/news/notice/noticeList.do", "purpose": "중대산업재해 발생사실 공표, 입법·행정예고 등 사업장이 알아야 할 공식 안내", "mode": "summary", "enabled": true}, {"id": "moel-report", "group": "고용노동부", "name": "보도자료", "url": "https://www.moel.go.kr/news/enews/report/enewsList.do", "purpose": "기획감독 계획, 특별감독·감독 결과, 위반 적발 사례 등 규제 동향", "mode": "summary", "enabled": true}, {"id": "kosha-siren", "group": "안전보건공단", "name": "중대재해 사이렌", "url": "https://portal.kosha.or.kr/archive/imprtnDsstrAlrame/CSADV50000/CSADV50000M01", "purpose": "타 사업장 중대재해 개요·원인·예방대책을 점검 자료로 활용", "mode": "summary", "enabled": true}, {"id": "kosha-report", "group": "안전보건공단", "name": "재해조사보고서", "url": "https://portal.kosha.or.kr/archive/disaster-case/disaster-report/all-industry", "purpose": "중대재해의 기술·구조적 원인 분석으로 동종 사고 예방", "mode": "summary", "enabled": true}, {"id": "media-anjunj", "group": "언론사", "name": "안전저널", "url": "https://www.anjunj.com/", "purpose": "정책·사건사고·판결·글로벌 동향 (AI 학습·활용 금지 표기 매체)", "mode": "linkOnly", "enabled": true}, {"id": "media-safetynews", "group": "언론사", "name": "안전신문", "url": "https://www.safetynews.co.kr/", "purpose": "정책·사건사고·기술 트렌드·전문가 의견", "mode": "summary", "enabled": true}]</script>
+<script type="application/json" id="profile-data">{"hazards": ["전기: 2차전지 충방전(화성) 장비 시운전·시험 시 고전압·대전류, 활선 근접", "화재·폭발: 리튬이온 배터리 시험·보관 중 열폭주, 충방전 시험실", "중량물: 장비 프레임·모듈 조립, 크레인·호이스트 인양", "지게차: 자재·장비 입출고, 상하차, 보행자 동선 교차", "끼임: 자동화 설비 시운전·정비·조정 중 가동부 접근(LOTO)", "떨어짐: 장비 상부 작업, 고소작업대·사다리, 고객사 설치 현장", "도급: 설치·시운전·유지보수 협력업체, 고객사 현장 출장 작업", "용접·절단, 화학물질(세척제·접착제) 취급"], "sites": ["회사: 원익피앤이 (2차전지 제조·검사 장비, 전기차 충전기, 폐배터리 평가장비)", "사업장: 수원(본사), 평택, 청주", "규모: 상시근로자 50인 이상 → 위험성평가 과태료 2027.1.1. 적용", "업종: 전기 변환·제어 장치 / 산업용 장비 제조"]}</script>
+<script>
+(function(){
+"use strict";
+const PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+const $ = (s, r) => (r || document).querySelector(s);
+const readJSON = id => { try { return JSON.parse(document.getElementById(id).textContent); } catch (e) { return null; } };
+const DEFAULT_SOURCES = readJSON("sources-data") || [];
+const DEFAULT_PROFILE = readJSON("profile-data") || { hazards: [], sites: [] };
+const EMBED = readJSON("report-data");
+const GRADES = ["긴급", "중요", "중간"];
+const GCOL = { "긴급": ["var(--crit)", "var(--crit-soft)"], "중요": ["var(--high)", "var(--high-soft)"], "중간": ["var(--mid)", "var(--mid-soft)"] };
+const SITES = ["수원", "평택", "청주"];
+
+const S = { reports: EMBED ? [EMBED] : [], cur: EMBED, sources: DEFAULT_SOURCES.slice(), profile: DEFAULT_PROFILE,
+  actions: {}, actionsVer: null, db: null, filter: { g: "전체", site: "", cat: "", q: "" } };
+
+/* ---------- safe DOM helpers ---------- */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k]; if (v == null || v === false) continue;
+    if (k === "class") el.className = v; else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; el.append(c instanceof Node ? c : String(c)); }
+  return el;
+}
+function safeUrl(u) { try { const x = new URL(String(u)); return (x.protocol === "https:" || x.protocol === "http:") ? x.href : null; } catch (e) { return null; } }
+function link(text, url) { const u = safeUrl(url); return u ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, text) : h("span", null, text); }
+function fill(el, ...kids) { el.replaceChildren(...kids.flat().filter(k => k != null)); }
+function fmtD(s) { if (!s) return "—"; const p = String(s).split("-"); return p.length === 3 ? `${+p[1]}.${+p[2]}.` : s; }
+function sum(sc) { return sc ? (sc.law|0) + (sc.urgency|0) + (sc.relevance|0) + (sc.impact|0) : 0; }
+function todayKST() { const n = new Date(Date.now() + 9 * 3600e3); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); }
+function dday(s) { const p = String(s).split("-").map(Number); if (p.length < 3) return null; return Math.round((Date.UTC(p[0], p[1]-1, p[2]) - todayKST()) / 864e5); }
+function grp(arr, f) { const m = new Map(); for (const x of arr) { const k = f(x); m.set(k, (m.get(k) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1]); }
+
+/* ---------- render: dashboard ---------- */
+function render() {
+  const R = S.cur;
+  if (!R) { fill($("#cards"), h("div", { class: "empty" }, "표시할 리포트가 없습니다.")); return; }
+  $("#mPeriod").textContent = `보고기간 ${R.period.from.replace(/-/g, ".")} ~ ${R.period.to.slice(5).replace("-", ".")}`;
+  const g = new Date(R.generatedAt);
+  $("#mGen").textContent = isNaN(g) ? "생성 —" : `생성 ${g.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`;
+  fill($("#sumList"), (R.summary || []).map(t => h("li", null, t)));
+  renderKpis(R); renderCharts(R); renderTimeline(R); renderFilterOpts(R); renderCards(); renderLaw(R); renderSiren(R); renderActions(); renderMedia(R); renderLog(R);
+}
+function renderKpis(R) {
+  const items = R.items || [], c = g => items.filter(i => i.grade === g).length;
+  const soon = (R.timeline || []).filter(t => { const d = dday(t.date); return d != null && d >= 0 && d <= 30; }).length;
+  const ours = items.filter(i => SITES.some(s => (i.impact || {})[s] === "해당")).length;
+  const sirenHi = (R.siren || []).filter(s => s.rel === "상").length;
+  const total = (R.sourceStatus || []).reduce((a, s) => a + (s.count | 0), 0);
+  const K = [
+    ["수집 게시물", total, "건", `${(R.sourceStatus || []).length}개 출처`, "var(--accent)"],
+    ["긴급", c("긴급"), "건", "즉시 조치", "var(--crit)"],
+    ["중요", c("중요"), "건", "2주 내 조치", "var(--high)"],
+    ["중간", c("중간"), "건", "검토·참고", "var(--mid)"],
+    ["30일 내 시행·마감", soon, "건", "D-Day 일정 참조", "var(--crit)"],
+    ["중대재해 사이렌", (R.siren || []).length, "건", `당사 관련 '상' ${sirenHi}건`, "var(--ink2)"],
+    ["당사 직접 해당", ours, "건", "3개 사업장 영향", "var(--accent)"]
+  ];
+  fill($("#kpis"), K.map(k => h("div", { class: "kpi", style: `--k:${k[4]}` }, h("div", { class: "lb" }, k[0]), h("div", { class: "v" }, k[1], h("small", null, k[2])), h("div", { class: "d" }, k[3]))));
+}
+function hbars(rows, color) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return rows.map(([k, n]) => h("div", { class: "hbar" }, h("span", { class: "k", title: k }, k), h("div", { class: "t" }, h("span", { style: `width:${(n / max * 100).toFixed(1)}%;background:${color || "var(--accent)"}` })), h("span", { class: "n" }, n)));
+}
+function renderCharts(R) {
+  const items = R.items || [], n = items.length || 1;
+  const st = h("div", { class: "stack", role: "img", "aria-label": "등급 분포" }, GRADES.map(g => { const c = items.filter(i => i.grade === g).length; return c ? h("span", { style: `width:${c / n * 100}%;background:${GCOL[g][0]}`, title: `${g} ${c}건` }) : null; }));
+  const lg = h("div", { class: "legend" }, GRADES.map(g => h("span", null, h("i", { style: `background:${GCOL[g][0]}` }), `${g} ${items.filter(i => i.grade === g).length}`)));
+  const avg = items.length ? (items.reduce((a, i) => a + sum(i.score), 0) / items.length).toFixed(1) : "0";
+  fill($("#gradeChart"), st, lg, h("div", { style: "margin-top:16px" }, hbars(GRADES.map(g => [g, items.filter(i => i.grade === g).length]), "var(--ink2)")), h("p", { class: "note", style: "margin:10px 0 0" }, `평균 점수 ${avg} / 10`));
+  const ss = R.sourceStatus || [], mx = Math.max(1, ...ss.map(s => s.count | 0));
+  fill($("#catChart"), ss.map(s => h("div", { class: "hbar", style: "grid-template-columns:118px 1fr 44px" }, h("span", { class: "k", title: s.name }, s.name.replace(/^고용노동부 |^안전보건공단 /, "")),
+    h("div", { class: "t", style: "position:relative" }, h("span", { style: `position:absolute;left:0;top:0;width:${((s.count|0) / mx * 100).toFixed(1)}%;background:#cfd8e3` }), h("span", { style: `position:absolute;left:0;top:0;width:${((s.relevant|0) / mx * 100).toFixed(1)}%` })),
+    h("span", { class: "n" }, `${s.relevant}/${s.count}`))),
+    h("div", { class: "legend" }, h("span", null, h("i", { style: "background:var(--accent)" }), "반영"), h("span", null, h("i", { style: "background:#cfd8e3" }), "확인")));
+  const sr = R.siren || [];
+  fill($("#sirenChart"), hbars(grp(sr, s => s.type), "var(--crit)"), h("div", { style: "height:10px" }), hbars(grp(sr, s => s.industry), "var(--ink2)"));
+}
+function renderTimeline(R) {
+  const tl = (R.timeline || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+  fill($("#timeline"), tl.length ? tl.map(t => {
+    const d = dday(t.date), cls = d == null ? "" : d < 0 ? "past" : d <= 30 ? "hot" : d <= 90 ? "warm" : "";
+    const lab = d == null ? "—" : d === 0 ? "D-DAY" : d > 0 ? `D-${d}` : `D+${-d}`;
+    return h("div", { class: "tl-item" }, h("div", { class: "dday " + cls }, lab), h("div", null, h("div", { class: "lbl" }, link(t.label, t.url)), h("div", { class: "dt" }, `${t.date.replace(/-/g, ".")} · ${t.kind || ""}`)));
+  }) : h("div", { class: "empty" }, "이번 주 등록된 일정이 없습니다."));
+}
+function renderFilterOpts(R) {
+  const cats = [...new Set((R.items || []).flatMap(i => i.categories || []))].sort();
+  fill($("#fCat"), h("option", { value: "" }, "전체 분야"), cats.map(c => h("option", { value: c }, c)));
+  fill($("#fSite"), h("option", { value: "" }, "전체 사업장"), SITES.map(s => h("option", { value: s }, `${s} 해당`)));
+  $("#fCat").value = S.filter.cat; $("#fSite").value = S.filter.site;
+}
+function siteChip(s, v) { const c = v === "해당" ? "y" : v === "검토" ? "c" : "n"; return h("span", { class: "site " + c }, `${s} ${v || "—"}`); }
+function renderCards() {
+  const R = S.cur, f = S.filter, q = f.q.trim().toLowerCase();
+  const order = g => GRADES.indexOf(g);
+  const list = (R.items || []).filter(i => (f.g === "전체" || i.grade === f.g) && (!f.cat || (i.categories || []).includes(f.cat)) && (!f.site || (i.impact || {})[f.site] === "해당")
+      && (!q || [i.title, i.summary, i.why].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => order(a.grade) - order(b.grade) || sum(b.score) - sum(a.score));
+  $("#cardCount").textContent = `${list.length} / ${(R.items || []).length}건`;
+  fill($("#cards"), list.length ? list.map(i => {
+    const [c, cs] = GCOL[i.grade] || GCOL["중간"]; const sc = i.score || {};
+    return h("article", { class: "card", style: `--g:${c};--gs:${cs}` },
+      h("div", { class: "card-h" }, h("span", { class: "badge" }, h("span", { class: "dot" }), i.grade),
+        h("span", { class: "score", title: `법적 구속력 ${sc.law} · 시급성 ${sc.urgency} · 관련성 ${sc.relevance} · 파급 ${sc.impact}` }, h("b", null, sum(sc)), " / 10"),
+        (i.categories || []).slice(0, 3).map(t => h("span", { class: "tag" }, t))),
+      h("h3", null, i.title),
+      h("p", { class: "lead" }, i.why || i.summary),
+      h("div", { class: "card-f" }, h("div", { class: "sites" }, SITES.map(s => siteChip(s, (i.impact || {})[s]))),
+        h("span", null, `조치 ${(i.actions || []).length}건`), h("span", null, `${i.sourceName} · ${fmtD(i.date)} · `, link("원문", i.url))),
+      h("details", { class: "detail" }, h("summary", null, "상세 보기"),
+      h("div", { class: "card-b" },
+        h("div", { class: "fld" }, h("div", { class: "fl" }, "요약"), h("p", null, i.summary)),
+        h("div", { class: "fld" }, h("div", { class: "fl" }, "점수 근거"), h("p", { class: "note" }, `법적 구속력 ${sc.law}/3 · 시급성 ${sc.urgency}/3 · 당사 관련성 ${sc.relevance}/3 · 파급도 ${sc.impact}/1`)),
+        h("div", { class: "fld acts" }, h("div", { class: "fl" }, "우리가 해야 할 일"),
+          h("table", null, h("tbody", null, (i.actions || []).map(a => h("tr", null, h("td", null, a.text), h("td", { class: "o" }, a.owner || ""), h("td", { class: "d" }, `~${fmtD(a.due)}`)))))),
+        h("details", { class: "more" }, h("summary", null, "근거 · 관련 기사"),
+          h("ul", null, h("li", null, i.basis || "—"), (i.related || []).map(r => h("li", null, `[${r.source}] `, link(r.title, r.url)))))))
+    );
+  }) : h("div", { class: "empty" }, "조건에 맞는 이슈가 없습니다."));
+}
+function renderLaw(R) { fill($("#lawTbl tbody"), (R.lawTable || []).map(r => h("tr", null, h("td", { class: "nw" }, h("b", null, r.name)), h("td", null, r.before), h("td", null, r.after), h("td", { class: "nw" }, r.effective)))); }
+function renderSiren(R) {
+  const sr = (R.siren || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  $("#sirenCnt").textContent = `${sr.length}건 · 출처 안전보건공단 산업안전포털`;
+  fill($("#sirenTbl tbody"), sr.map(s => h("tr", null, h("td", { class: "nw" }, s.date.slice(5).replace("-", ".")), h("td", { class: "nw" }, s.region), h("td", { class: "nw" }, s.industry), h("td", { class: "nw" }, s.type), h("td", null, s.desc), h("td", null, s.prevention), h("td", { class: "nw" }, h("span", { class: "rel " + s.rel }, s.rel)))));
+}
+/* ---------- actions (shared state) ---------- */
+const ST_OPTS = ["미착수", "진행", "완료", "해당 없음"];
+const ST_CLS = { "미착수": "todo", "진행": "prog", "완료": "done", "해당 없음": "na" };
+function actionRows() { const R = S.cur, out = []; for (const i of (R.items || [])) (i.actions || []).forEach((a, k) => out.push({ key: `${i.id}-${k}`, grade: i.grade, ...a })); return out.sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || String(a.due).localeCompare(String(b.due))); }
+function renderActions() {
+  const rows = actionRows(), st = S.actions;
+  const cnt = v => rows.filter(r => st[r.key] === v).length;
+  $("#actCnt").textContent = `${rows.length}건 · 완료 ${cnt("완료")} · 진행 ${cnt("진행")} · 해당 없음 ${cnt("해당 없음")}`;
+  fill($("#actNotice"), S.db ? null : h("div", { class: "notice warn" }, "상태 변경은 claude.ai에 게시된 페이지에서 저장됩니다. 내려받은 파일에서는 이 화면에서만 바뀝니다."));
+  fill($("#actTbl tbody"), rows.map(r => {
+    const v = ST_OPTS.includes(st[r.key]) ? st[r.key] : "";
+    const sel = h("select", { class: "st " + (ST_CLS[v] || "unset"), "aria-label": "상태" }, h("option", { value: "" }, "상태 선택"), ST_OPTS.map(o => h("option", { value: o }, o)));
+    sel.value = v; sel.addEventListener("change", () => setAction(r.key, sel.value));
+    const [c] = GCOL[r.grade];
+    return h("tr", null, h("td", { class: "nw" }, h("b", { style: `color:${c}` }, r.grade)), h("td", null, r.text), h("td", { class: "nw" }, r.owner || ""), h("td", { class: "nw" }, fmtD(r.due)), h("td", null, sel));
+  }));
+}
+let actTimer = null;
+function setAction(key, val) {
+  const next = { ...S.actions }; if (ST_OPTS.includes(val)) next[key] = val; else delete next[key];
+  S.actions = next; renderActions();
+  if (!S.db) return;
+  clearTimeout(actTimer);
+  actTimer = setTimeout(async () => {
+    try { await S.db.doc("actions/" + S.cur.id).set({ statuses: S.actions, updatedAt: new Date().toISOString() }); }
+    catch (e) { fill($("#actNotice"), h("div", { class: "notice warn" }, "상태를 저장하지 못했습니다(편집 권한 확인).")); }
+  }, 500);
+}
+function renderMedia(R) {
+  fill($("#mediaTbl tbody"), (R.media || []).map(m => h("tr", null, h("td", { class: "nw" }, m.outlet, m.date ? h("div", { class: "note" }, fmtD(m.date)) : null),
+    h("td", null, link(m.title, m.url), m.linkOnly ? h("span", { class: "lo", title: "AI 학습·활용 금지 매체: 제목·링크만 수록" }, "제목·링크만") : null), h("td", { class: "note" }, m.note || ""))));
+  fill($("#rptTbl tbody"), (R.reports || []).length ? R.reports.map(r => h("tr", null, h("td", null, h("b", null, r.title), h("div", { class: "note" }, `${r.industry} · 재해 ${r.date} · 게시 ${r.posted}`)), h("td", { class: "nw" }, r.type), h("td", { class: "note" }, r.why)))
+    : [h("tr", null, h("td", { colspan: 3, class: "note" }, "이번 주 신규 보고서 없음"))]);
+}
+function renderLog(R) {
+  fill($("#logTbl tbody"), (R.sourceStatus || []).map(s => h("tr", null, h("td", { class: "nw" }, h("b", null, s.name)), h("td", null, s.count), h("td", null, s.relevant), h("td", { class: "nw" }, s.status), h("td", { class: "note" }, s.note))));
+  fill($("#colTbl tbody"), (R.collected || []).map(c => h("tr", null, h("td", { class: "nw" }, c.source), h("td", { class: "nw" }, fmtD(c.date)), h("td", null, link(c.title, c.url)), h("td", { class: "nw" }, c.use))));
+}
+
+/* ---------- week selector ---------- */
+function renderWeekSel() {
+  const sel = $("#weekSel");
+  fill(sel, S.reports.map(r => h("option", { value: r.id }, `${r.id} (${fmtD(r.period.from)}~${fmtD(r.period.to)})`)));
+  if (S.cur) sel.value = S.cur.id;
+}
+$("#weekSel").addEventListener("change", e => { const r = S.reports.find(x => x.id === e.target.value); if (r) { S.cur = r; S.actions = {}; render(); loadActions(); } });
+
+/* ---------- filters ---------- */
+$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return; S.filter.g = b.dataset.g; document.querySelectorAll("#filters [data-g]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderCards(); });
+$("#fSite").addEventListener("change", e => { S.filter.site = e.target.value; renderCards(); });
+$("#fCat").addEventListener("change", e => { S.filter.cat = e.target.value; renderCards(); });
+let qT = null; $("#fQ").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { S.filter.q = e.target.value; renderCards(); }, 150); });
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav.tabs [data-view]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav.tabs [data-view]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  document.querySelectorAll(".view").forEach(v => { v.hidden = v.id !== b.dataset.view; });
+}));
+
+/* ---------- sources editor ---------- */
+const GROUPS = ["고용노동부", "안전보건공단", "언론사", "기타"];
+function renderSources() {
+  fill($("#srcTbl tbody"), S.sources.map((s, idx) => {
+    const en = h("input", { type: "checkbox", "aria-label": "사용" }); en.checked = s.enabled !== false; en.addEventListener("change", () => { s.enabled = en.checked; });
+    const gp = h("select", { "aria-label": "구분" }, GROUPS.map(g => h("option", { value: g }, g))); gp.value = GROUPS.includes(s.group) ? s.group : "기타"; gp.addEventListener("change", () => { s.group = gp.value; });
+    const nm = h("input", { type: "text", value: s.name || "", maxlength: 60, "aria-label": "출처명" }); nm.addEventListener("input", () => { s.name = nm.value; });
+    const u = h("input", { type: "url", value: s.url || "", maxlength: 500, "aria-label": "URL" }); u.addEventListener("input", () => { s.url = u.value.trim(); });
+    const linkOut = safeUrl(s.url) ? h("a", { href: safeUrl(s.url), target: "_blank", rel: "noopener noreferrer", class: "note" }, "열기 ↗") : null;
+    const pp = h("textarea", { maxlength: 300, "aria-label": "수집 목적" }); pp.value = s.purpose || ""; pp.addEventListener("input", () => { s.purpose = pp.value; });
+    const md = h("select", { "aria-label": "수록 방식" }, [["summary", "요약 + 링크"], ["linkOnly", "제목·링크만"]].map(([v, t]) => h("option", { value: v }, t))); md.value = s.mode === "linkOnly" ? "linkOnly" : "summary"; md.addEventListener("change", () => { s.mode = md.value; });
+    const del = h("button", { class: "btn sm", type: "button", "aria-label": "삭제" }, "삭제"); del.addEventListener("click", () => { S.sources.splice(idx, 1); renderSources(); });
+    return h("tr", null, h("td", null, en), h("td", null, gp), h("td", null, nm), h("td", null, u, linkOut), h("td", null, pp), h("td", null, md), h("td", null, del));
+  }));
+}
+$("#srcAdd").addEventListener("click", () => { S.sources.push({ id: "s" + Date.now().toString(36), group: "기타", name: "", url: "https://", purpose: "", mode: "summary", enabled: true }); renderSources(); });
+$("#srcReset").addEventListener("click", () => { S.sources = JSON.parse(JSON.stringify(DEFAULT_SOURCES)); renderSources(); $("#srcMsg").textContent = "기본값으로 되돌렸습니다. 저장을 눌러야 반영됩니다."; });
+$("#srcSave").addEventListener("click", async () => {
+  const bad = S.sources.filter(s => !s.name || !safeUrl(s.url) || !/^https?:/.test(s.url));
+  if (bad.length) { $("#srcMsg").textContent = `출처명 또는 주소가 올바르지 않은 행이 ${bad.length}개 있습니다(https:// 로 시작).`; return; }
+  const clean = S.sources.map(s => ({ id: String(s.id || ("s" + Math.random().toString(36).slice(2, 8))).slice(0, 40), group: s.group, name: String(s.name).slice(0, 60), url: safeUrl(s.url), purpose: String(s.purpose || "").slice(0, 300), mode: s.mode === "linkOnly" ? "linkOnly" : "summary", enabled: s.enabled !== false }));
+  if (!S.db) { $("#srcMsg").textContent = "이 파일에서는 저장할 수 없습니다. claude.ai의 리포트 페이지에서 저장하세요."; return; }
+  const b = $("#srcSave"); b.disabled = true; $("#srcMsg").textContent = "저장 중…";
+  try { await S.db.doc("config/sources").set({ list: clean, updatedAt: new Date().toISOString() }); S.sources = clean; $("#srcMsg").textContent = "저장했습니다. 다음 월요일 자동 실행부터 반영됩니다."; }
+  catch (e) { $("#srcMsg").textContent = "저장하지 못했습니다(편집 권한이 필요합니다)."; }
+  finally { b.disabled = false; }
+});
+
+/* ---------- profile ---------- */
+function renderProfile() { $("#profHaz").value = (S.profile.hazards || []).join("\n"); $("#profSites").value = (S.profile.sites || []).join("\n"); }
+$("#profSave").addEventListener("click", async () => {
+  const lines = el => el.value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 60).map(x => x.slice(0, 200));
+  const p = { hazards: lines($("#profHaz")), sites: lines($("#profSites")) };
+  if (!S.db) { $("#profMsg").textContent = "이 파일에서는 저장할 수 없습니다. claude.ai의 리포트 페이지에서 저장하세요."; return; }
+  try { await S.db.doc("config/profile").set({ ...p, updatedAt: new Date().toISOString() }); S.profile = p; $("#profMsg").textContent = "저장했습니다."; }
+  catch (e) { $("#profMsg").textContent = "저장하지 못했습니다(편집 권한이 필요합니다)."; }
+});
+
+/* ---------- download ---------- */
+function buildSnapshot() {
+  const esc = o => JSON.stringify(o).replace(/</g, "\\u003c");
+  return PRISTINE
+    .replace(/(<script type="application\/json" id="report-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + esc(S.cur) + b)
+    .replace(/(<script type="application\/json" id="sources-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + esc(S.sources) + b)
+    .replace(/(<script type="application\/json" id="profile-data">)[\s\S]*?(<\/script>)/, (_, a, b) => a + esc(S.profile) + b);
+}
+$("#btnDownload").addEventListener("click", async () => {
+  const html = buildSnapshot(), filename = `안전보건_주간리포트_${S.cur ? S.cur.id : "report"}.html`;
+  const dl = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
+  if (dl) { try { await dl.save({ filename, data: html, mimeType: "text/html" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" })); const a = h("a", { href: url, download: filename }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); } catch (e) {}
+});
+
+/* ---------- shared data (claude.ai page only) ---------- */
+async function loadActions() {
+  if (!S.db || !S.cur) return;
+  try { const d = await S.db.doc("actions/" + S.cur.id).get(); const data = d && (typeof d.data === "function" ? d.data() : d.data); S.actions = (data && data.statuses) || {}; renderActions(); } catch (e) {}
+}
+async function connect() {
+  if (!(window.claude && window.claude.use)) return;
+  let db = null; try { db = await window.claude.use("db"); } catch (e) { db = null; }
+  if (!db) { renderActions(); return; }
+  S.db = db;
+  const timer = setTimeout(() => { $("#srcMsg").textContent = "공유 설정을 불러오는 데 시간이 걸리고 있습니다."; }, 10000);
+  const val = d => d ? (typeof d.data === "function" ? d.data() : d.data) : null;
+  try {
+    const [src, prof] = await Promise.all([db.doc("config/sources").get().catch(() => null), db.doc("config/profile").get().catch(() => null)]);
+    const sv = val(src); if (sv && Array.isArray(sv.list) && sv.list.length) S.sources = sv.list;
+    const pv = val(prof); if (pv && Array.isArray(pv.hazards)) S.profile = pv;
+    const snap = await db.collection("reports").get().catch(() => null);
+    const docs = snap ? (snap.docs || snap) : [];
+    const list = []; for (const d of docs) { const v = val(d); if (v && v.id && v.period && Array.isArray(v.items)) list.push(v); }
+    if (list.length) {
+      const map = new Map(S.reports.map(r => [r.id, r])); for (const r of list) map.set(r.id, r);
+      S.reports = [...map.values()].sort((a, b) => b.id.localeCompare(a.id)); S.cur = S.reports[0];
+    }
+  } catch (e) { /* keep embedded */ }
+  clearTimeout(timer); if ($("#srcMsg").textContent.startsWith("공유")) $("#srcMsg").textContent = "";
+  renderWeekSel(); render(); renderSources(); renderProfile(); await loadActions();
+}
+
+renderWeekSel(); render(); renderSources(); renderProfile();
+connect();
+})();
+</script>
+</body>
+</html>
