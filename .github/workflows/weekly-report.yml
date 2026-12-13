@@ -10,6 +10,10 @@ on:
         description: "이미 있는 주차도 다시 만들기 (사용량 소모)"
         type: boolean
         default: false
+      this_week:
+        description: "이번 주(월~일) 리포트를 지금 만들기 (일요일 저녁 조기 발행용)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,7 +39,11 @@ jobs:
           TZ: Asia/Seoul
         run: |
           DOW=$(date +%u)
-          FROM=$(date -d "-$((DOW + 6)) days" +%F)
+          if [ "${{ inputs.this_week }}" = "true" ]; then
+            FROM=$(date -d "-$((DOW - 1)) days" +%F)
+          else
+            FROM=$(date -d "-$((DOW + 6)) days" +%F)
+          fi
           TO=$(date -d "${FROM} +6 days" +%F)
           WEEK=$(date -d "${FROM}" +%G-W%V)
           echo "WEEK=${WEEK}" >> "$GITHUB_ENV"
